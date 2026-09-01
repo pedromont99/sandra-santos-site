@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { servicos } from "@/data/servicos";
+import { BASE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Serviços | Sandra Santos",
+  description: "Estratégia, conteúdo e soluções digitais: branding & social, assistência virtual, desenvolvimento web e tráfego & performance.",
+  alternates: { canonical: `${BASE_URL}/servicos` },
+};
 
 export default function Servicos() {
   return (

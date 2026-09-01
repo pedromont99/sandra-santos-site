@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sandra Santos | Estratégia & Autoridade Digital",
@@ -12,11 +13,12 @@ export const metadata: Metadata = {
   keywords: ["consultora digital", "branding", "redes sociais", "marketing digital", "Portugal"],
   authors: [{ name: "Sandra Santos" }],
   creator: "Sandra Santos",
-  metadataBase: new URL("https://sandrasantos.pt"),
+  metadataBase: new URL(BASE_URL),
+  alternates: { canonical: BASE_URL },
   openGraph: {
     title: "Sandra Santos | Estratégia & Autoridade Digital",
     description: "Transformo a sua presença digital em posicionamento, autoridade e crescimento.",
-    url: "https://sandrasantos.pt",
+    url: BASE_URL,
     siteName: "Sandra Santos",
     images: [
       {

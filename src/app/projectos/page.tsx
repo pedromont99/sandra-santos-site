@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { projetos } from "@/data/projectos";
+import { BASE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Projetos | Sandra Santos",
+  description: "Portefólio de projetos de branding, gestão de conteúdos, performance digital e desenvolvimento web assinados por Sandra Santos.",
+  alternates: { canonical: `${BASE_URL}/projectos` },
+};
 
 export default function Projetos() {
   return (

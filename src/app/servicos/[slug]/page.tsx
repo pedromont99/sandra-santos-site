@@ -1,11 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { servicos } from "@/data/servicos";
 import { notFound } from "next/navigation";
+import { BASE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return servicos.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const servico = servicos.find((s) => s.slug === slug);
+
+  if (!servico) {
+    return {
+      title: "Serviço não encontrado | Sandra Santos",
+      description: "O serviço que procura não foi encontrado.",
+    };
+  }
+
+  const url = `${BASE_URL}/servicos/${servico.slug}`;
+  const ogImage = `${BASE_URL}${servico.image}`;
+
+  return {
+    title: `${servico.title} | Sandra Santos`,
+    description: servico.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: servico.title,
+      description: servico.description,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: servico.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: servico.title,
+      description: servico.description,
+      images: [ogImage],
+    },
+  };
 }
 
 export default async function ServicoDetalhe({ params }: { params: Promise<{ slug: string }> }) {

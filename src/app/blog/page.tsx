@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { posts } from "@/data/posts";
+import { BASE_URL } from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: "Blog | Sandra Santos",
+  description: "Pensamento & Autoridade: artigos sobre estratégia digital, branding e posicionamento para profissionais e marcas premium.",
+  alternates: { canonical: `${BASE_URL}/blog` },
+};
 
 export default function BlogPage() {
   return (

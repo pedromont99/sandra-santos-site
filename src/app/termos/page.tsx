@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+import { BASE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+    title: "Termos e Condições | Sandra Santos",
+    description: "Termos e condições de utilização do website sandrasantos.pt e de aquisição de serviços e produtos digitais.",
+    alternates: { canonical: `${BASE_URL}/termos` },
+};
+
 export default function Termos() {
     return (
         <main className="pt-32 pb-20 bg-[#1C1C1E] min-h-screen">

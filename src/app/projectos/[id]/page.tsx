@@ -1,11 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { projetos } from "@/data/projectos";
 import { notFound } from "next/navigation";
+import { BASE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return projetos.map((p) => ({ id: p.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const projeto = projetos.find((p) => p.id === id);
+
+  if (!projeto) {
+    return {
+      title: "Projeto não encontrado | Sandra Santos",
+      description: "O projeto que procura não foi encontrado.",
+    };
+  }
+
+  const url = `${BASE_URL}/projectos/${projeto.id}`;
+  const ogImage = `${BASE_URL}${projeto.imagem}`;
+  const pageTitle = `${projeto.cliente} — ${projeto.categoria}`;
+  const brandSuffix = projeto.cliente.includes("Sandra Santos") ? "" : " | Sandra Santos";
+
+  return {
+    title: `${pageTitle}${brandSuffix}`,
+    description: projeto.descricao,
+    alternates: { canonical: url },
+    openGraph: {
+      title: pageTitle,
+      description: projeto.descricao,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: projeto.cliente }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: projeto.descricao,
+      images: [ogImage],
+    },
+  };
 }
 
 export default async function ProjetoDetalhe({ params }: { params: Promise<{ id: string }> }) {

@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+import { BASE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade | Sandra Santos",
+  description: "Política de privacidade e proteção de dados pessoais de Sandra Santos, em conformidade com o RGPD.",
+  alternates: { canonical: `${BASE_URL}/privacidade` },
+};
+
 export default function Privacidade() {
   return (
     <main className="pt-32 pb-20 bg-[#1C1C1E] min-h-screen">

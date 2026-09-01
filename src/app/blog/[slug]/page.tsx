@@ -1,12 +1,45 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Clock, Share2 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { posts } from "@/data/posts";
 import ShareButton from "@/components/ShareButton";
-
+import { BASE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
+
+  if (!post) {
+    return {
+      title: "Artigo não encontrado | Sandra Santos",
+      description: "O artigo que procura não foi encontrado.",
+    };
+  }
+
+  const url = `${BASE_URL}/blog/${post.slug}`;
+  const ogImage = `${BASE_URL}/sandra-santos-hero.jpg`;
+
+  return {
+    title: `${post.title} | Sandra Santos`,
+    description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImage],
+    },
+  };
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {

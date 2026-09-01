@@ -1,6 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { BASE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Sobre | Sandra Santos",
+  description: "Conheça a Sandra Santos: estratégia com alma e comunicação com propósito, focada em posicionamento e autoridade digital para marcas e profissionais.",
+  alternates: { canonical: `${BASE_URL}/sobre` },
+};
 
 export default function Sobre() {
   return (

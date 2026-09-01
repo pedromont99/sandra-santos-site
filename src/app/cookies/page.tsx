@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+import { BASE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+    title: "Política de Cookies | Sandra Santos",
+    description: "Saiba que cookies são utilizados no website sandrasantos.pt, para que servem e como pode geri-los.",
+    alternates: { canonical: `${BASE_URL}/cookies` },
+};
+
 export default function Cookies() {
     return (
         <main className="pt-32 pb-20 bg-[#1C1C1E] min-h-screen">
