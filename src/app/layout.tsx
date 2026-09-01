@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
+import GoogleAnalyticsLoader from "@/components/GoogleAnalyticsLoader";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { BASE_URL, ORGANIZATION } from "@/lib/site";
@@ -54,6 +55,8 @@ const organizationJsonLd = {
   sameAs: ORGANIZATION.sameAs,
 };
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function RootLayout({
   children,
 }: {
@@ -72,6 +75,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieBanner />
+        {gaId && <GoogleAnalyticsLoader gaId={gaId} />}
         <Analytics />
         <SpeedInsights />
       </body>

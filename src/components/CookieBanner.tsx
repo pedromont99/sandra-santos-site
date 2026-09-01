@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { COOKIE_CONSENT_EVENT } from "@/lib/consent";
 
 const GTM_ID = "GTM-XXXXXXX"; // substituir pelo ID real
 
@@ -41,11 +42,13 @@ export default function CookieBanner() {
     localStorage.setItem("cookie-consent", "accepted");
     setVisible(false);
     loadGTM();
+    window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   };
 
   const reject = () => {
     localStorage.setItem("cookie-consent", "rejected");
     setVisible(false);
+    window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   };
 
   if (!visible) return null;
