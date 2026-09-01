@@ -91,10 +91,22 @@ export default async function ProjetoDetalhe({ params }: { params: Promise<{ id:
         {/* GALERIA */}
         <div className="grid md:grid-cols-2 gap-8 mb-32">
           <div className="relative aspect-square rounded-[2rem] overflow-hidden shadow-xl">
-            <Image src={projeto.imagemDetalhe1} alt="Detalhe 1" fill className="object-cover" />
+            <Image
+              src={projeto.imagemDetalhe1}
+              alt={`${projeto.cliente} — detalhe 1`}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
           <div className="relative aspect-square rounded-[2rem] overflow-hidden shadow-xl">
-            <Image src={projeto.imagemDetalhe2} alt="Detalhe 2" fill className="object-cover" />
+            <Image
+              src={projeto.imagemDetalhe2}
+              alt={`${projeto.cliente} — detalhe 2`}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
 

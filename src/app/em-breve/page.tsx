@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default function EmBreve() {
   return (
     <main className="min-h-screen bg-[#1C1C1E] flex items-center justify-center px-6">

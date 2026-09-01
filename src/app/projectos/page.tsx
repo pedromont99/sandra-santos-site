@@ -72,7 +72,7 @@ export default function Projetos() {
                     <div className="col-span-6 md:col-span-4 relative aspect-square rounded-[2rem] overflow-hidden shadow-xl border border-[#F2EDE4]/5 group/img1">
                       <Image
                         src={proj.imagemDetalhe1}
-                        alt="Detalhe 1"
+                        alt={`${proj.cliente} — detalhe 1`}
                         fill
                         sizes="(max-width: 768px) 50vw, 33vw"
                         className="object-cover grayscale group-hover/img1:grayscale-0 transition-all duration-700"
@@ -83,7 +83,7 @@ export default function Projetos() {
                     <div className="col-span-6 md:col-span-4 relative aspect-square rounded-[2rem] overflow-hidden shadow-xl group/img2">
                       <Image
                         src={proj.imagemDetalhe2}
-                        alt="Detalhe 2"
+                        alt={`${proj.cliente} — detalhe 2`}
                         fill
                         sizes="(max-width: 768px) 50vw, 33vw"
                         className="object-cover grayscale group-hover/img2:grayscale-0 transition-all duration-500"

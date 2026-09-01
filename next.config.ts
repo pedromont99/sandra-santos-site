@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 60,
     formats: ["image/webp"],
-    qualities: [100],
+    qualities: [75, 90, 100],
   },
 };
 
