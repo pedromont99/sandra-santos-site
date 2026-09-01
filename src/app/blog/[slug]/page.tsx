@@ -4,7 +4,7 @@ import { ArrowLeft, Clock, Share2 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { posts } from "@/data/posts";
 import ShareButton from "@/components/ShareButton";
-import { BASE_URL } from "@/lib/site";
+import { BASE_URL, ORGANIZATION } from "@/lib/site";
 
 export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -48,8 +48,52 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   if (!post) notFound();
 
+  const url = `${BASE_URL}/blog/${post.slug}`;
+  const ogImage = `${BASE_URL}/sandra-santos-hero.jpg`;
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    datePublished: post.dateISO,
+    dateModified: post.dateISO,
+    author: {
+      "@type": "Person",
+      name: "Sandra Santos",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: ORGANIZATION.name,
+      url: ORGANIZATION.url,
+      logo: ORGANIZATION.logoImage,
+    },
+    image: [ogImage],
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+
   return (
     <article className="min-h-screen bg-[#1C1C1E] pt-32 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-3xl mx-auto px-6">
 
         {/* VOLTAR */}

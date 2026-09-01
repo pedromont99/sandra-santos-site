@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { BASE_URL } from "@/lib/site";
+import { BASE_URL, ORGANIZATION } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sandra Santos | Estratégia & Autoridade Digital",
@@ -43,6 +43,17 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: ORGANIZATION.name,
+  url: ORGANIZATION.url,
+  logo: ORGANIZATION.logoImage,
+  image: ORGANIZATION.logo,
+  email: ORGANIZATION.email,
+  sameAs: ORGANIZATION.sameAs,
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -51,6 +62,10 @@ export default function RootLayout({
   return (
     <html lang="pt" suppressHydrationWarning>
       <body className="antialiased bg-[#1C1C1E] text-[#F2EDE4] flex flex-col min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Navbar />
         <main className="flex-grow w-full">
           {children}

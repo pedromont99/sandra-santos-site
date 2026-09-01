@@ -4,6 +4,7 @@ export type Post = {
   slug: string;
   category: string;
   date: string;
+  dateISO: string;
   readTime: string;
   excerpt: string;
   content: string[];
@@ -18,6 +19,7 @@ export const posts: Post[] = [
     slug: "poder-da-imagem-estrategica",
     category: "Estratégia",
     date: "21 Março, 2026",
+    dateISO: "2026-03-21",
     readTime: "5 min de leitura",
     excerpt: "Como o seu posicionamento visual pode ditar o sucesso da sua faturação em 2026. A primeira impressão demora apenas 3 segundos.",
     content: [
@@ -37,6 +39,7 @@ export const posts: Post[] = [
     slug: "silencio-visual",
     category: "Branding",
     date: "18 Março, 2026",
+    dateISO: "2026-03-18",
     readTime: "4 min de leitura",
     excerpt: "No ruído das redes sociais, a elegância minimalista é a maior forma de destaque. Aprenda a comunicar sem esforço.",
     content: [
@@ -56,6 +59,7 @@ export const posts: Post[] = [
     slug: "psicologia-das-cores",
     category: "Psicologia",
     date: "14 Março, 2026",
+    dateISO: "2026-03-14",
     readTime: "6 min de leitura",
     excerpt: "Por que o azul marinho transmite confiança e o preto autoridade? Saiba o que vestir para a sua próxima reunião de fecho.",
     content: [

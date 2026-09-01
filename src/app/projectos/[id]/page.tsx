@@ -54,8 +54,22 @@ export default async function ProjetoDetalhe({ params }: { params: Promise<{ id:
   const next = projetos[currentIndex + 1] ?? null;
   const prev = projetos[currentIndex - 1] ?? null;
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Projetos", item: `${BASE_URL}/projectos` },
+      { "@type": "ListItem", position: 3, name: projeto.cliente, item: `${BASE_URL}/projectos/${projeto.id}` },
+    ],
+  };
+
   return (
     <main className="pt-32 pb-20 bg-[#1C1C1E] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* VOLTAR */}

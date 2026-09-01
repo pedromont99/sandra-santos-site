@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { servicos } from "@/data/servicos";
 import { notFound } from "next/navigation";
-import { BASE_URL } from "@/lib/site";
+import { BASE_URL, ORGANIZATION } from "@/lib/site";
 
 export async function generateStaticParams() {
   return servicos.map((s) => ({ slug: s.slug }));
@@ -52,8 +52,41 @@ export default async function ServicoDetalhe({ params }: { params: Promise<{ slu
   const next = servicos[currentIndex + 1] ?? null;
   const prev = servicos[currentIndex - 1] ?? null;
 
+  const url = `${BASE_URL}/servicos/${servico.slug}`;
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: servico.title,
+    description: servico.description,
+    provider: {
+      "@type": "Organization",
+      name: ORGANIZATION.name,
+      url: ORGANIZATION.url,
+    },
+    url,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Serviços", item: `${BASE_URL}/servicos` },
+      { "@type": "ListItem", position: 3, name: servico.title, item: url },
+    ],
+  };
+
   return (
     <main className="bg-[#1C1C1E] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       {/* HERO COM FOTO */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
